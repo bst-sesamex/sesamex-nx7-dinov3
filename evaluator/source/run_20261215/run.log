@@ -1,0 +1,99 @@
+{
+  "environment": {
+    "python": "3.10.22 (main, Oct 29 2026, 20:33:25) [GCC 14.3.0]",
+    "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.35",
+    "torch": "2.6.0+cu124",
+    "timm": "1.0.32.dev0",
+    "timm_path": "/wh-barn2/alex.xin/RSD/models/15_dinov3-small-a2000l/dinov3_vits16_256_static_b1/vendor/timm/__init__.py",
+    "onnx": "1.16.2",
+    "onnxruntime": "1.18.1",
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "numpy": "1.26.4",
+    "threads": 4
+  },
+  "weights": {
+    "dtype_counts": {
+      "F32": 162
+    },
+    "elements": 21586944,
+    "load_result": "<All keys matched successfully>"
+  },
+  "onnx_initializer_types": {
+    "FLOAT": 168,
+    "INT64": 13
+  },
+  "sha256": {
+    "weights": "2a1ec16ae28ffa07bc0ead0241ee7df9fc26451fe6f9f839b7b3afa0a906b040",
+    "onnx": "0bf8679e1af0e231a0e29ad80196523e15082d1a86f9d6abc797e710300b70d5",
+    "board_input": "5994f508648339296456b99eaff03f58fb1674e7a10a96bdad053823b438420d",
+    "cls_board": "2d872d2c628e3179eca9ef7612264fadbb2139d9b36916da373ee1aa97cc161c",
+    "patch_board": "772efe0ab7fd3422dfdf8133cc231c4f98aab80fa677dd13e9ceb8b1572c0873"
+  },
+  "input": {
+    "file_dtype": "little-endian float16",
+    "cpu_dtype": "float32",
+    "shape": [
+      1,
+      3,
+      256,
+      256
+    ],
+    "min": -1.0,
+    "max": 1.0
+  },
+  "outputs": {
+    "cls_token": {
+      "shape": [
+        1,
+        384
+      ],
+      "torch_vs_board": {
+        "cosine_similarity": 0.9943961596424554,
+        "mae": 0.04331911148456887,
+        "rmse": 0.055204896855310895,
+        "max_abs_error": 0.19370011240243912
+      },
+      "onnx_vs_board": {
+        "cosine_similarity": 0.9943961742727042,
+        "mae": 0.04331910353115139,
+        "rmse": 0.05520483139570028,
+        "max_abs_error": 0.1936996579170227
+      },
+      "torch_vs_onnx": {
+        "cosine_similarity": 0.9999999999989949,
+        "mae": 5.611008191408473e-07,
+        "rmse": 7.444514705978805e-07,
+        "max_abs_error": 4.589557647705078e-06
+      },
+      "torch_onnx_exact_equal": false
+    },
+    "patch_tokens": {
+      "shape": [
+        1,
+        256,
+        384
+      ],
+      "torch_vs_board": {
+        "cosine_similarity": 0.9937998730046679,
+        "mae": 0.037187906013817246,
+        "rmse": 0.04698959532090392,
+        "max_abs_error": 0.264585692435503
+      },
+      "onnx_vs_board": {
+        "cosine_similarity": 0.9937998764744289,
+        "mae": 0.03718790419233997,
+        "rmse": 0.04698958522777069,
+        "max_abs_error": 0.2645871639251709
+      },
+      "torch_vs_onnx": {
+        "cosine_similarity": 0.9999999999992496,
+        "mae": 4.0654155975909195e-07,
+        "rmse": 5.177888686591352e-07,
+        "max_abs_error": 4.76837158203125e-06
+      },
+      "torch_onnx_exact_equal": false
+    }
+  }
+}

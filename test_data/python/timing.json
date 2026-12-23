@@ -1,0 +1,36 @@
+{
+  "source_width": 256,
+  "source_height": 256,
+  "crop_x": 0,
+  "crop_y": 0,
+  "crop_size": 256,
+  "read_ms": 4.403115002787672,
+  "preprocess_ms": 4.713009999250062,
+  "inference_ms": 22.477054997580126,
+  "bsnn_run_wait_ms": 20.90470500115771,
+  "visualization_ms": 4.908710005111061,
+  "save_ms": 14.226140003302135,
+  "model_init_ms": 121.57196000043768,
+  "frame_total_ms": 191.51321999379434,
+  "input_shape": [
+    1,
+    3,
+    256,
+    256
+  ],
+  "input_dtype": "float16",
+  "output_shapes": {
+    "cls_token": [
+      1,
+      384
+    ],
+    "patch_tokens": [
+      1,
+      256,
+      384
+    ]
+  },
+  "patch_visualization": "16x16 patch cosine similarity to center patch; mapped [-1,1] to [0,255]",
+  "cls_visualization": "384 channels in 16x24 grid; clipped [-2,2] to [0,255]",
+  "panel_write_ms": 10.001069997088052
+}

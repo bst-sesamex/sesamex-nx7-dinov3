@@ -1,0 +1,80 @@
+schema: 1
+name: dinov3_vits16_256_static_b1
+chip: NX-7100-D032-L
+bstnnx: bst_ai_tools 2.2.0-a2000l (BSTNNX FP16)
+bsnnrt: board libbsnnrt v1.5.7
+precision: f16
+input:
+  size:
+  - 256
+  - 256
+  format: RGB
+  layout: NCHW
+  mean:
+  - 0.485
+  - 0.456
+  - 0.406
+  std:
+  - 0.229
+  - 0.224
+  - 0.225
+task:
+  description: self-supervised visual feature backbone; CLS and patch tokens; no downstream task head
+  chips:
+    a2000l:
+    - variant: dinov3_vits16_256_static_b1
+      fps_sampbench: 48.11
+      files:
+        conversion/assets/pt/vit_small_patch16_dinov3.lvd1689m.safetensors:
+          size: 86362376
+          sha256: 2a1ec16ae28ffa07bc0ead0241ee7df9fc26451fe6f9f839b7b3afa0a906b040
+        conversion/assets/onnx/dinov3_vits16_256_static_b1.onnx:
+          size: 86616656
+          sha256: 0bf8679e1af0e231a0e29ad80196523e15082d1a86f9d6abc797e710300b70d5
+        model/a2000l/dinov3_vits16_256_static_b1.tgz:
+          size: 43478464
+          sha256: 5fa168376adecec4f2eba5d6a011a024f765736938a926e44d6e712a8de99097
+        runtime/cpp/source/dinov3_app:
+          size: 74648
+          sha256: fd7b38991469d4fc9cf426a3bb4c1eb94dcd1df06db5e164a88c9de4b79faf9a
+        runtime/python/source/bsnn_runtime.py:
+          sha256: d41718283df3d8d31d7c81f9099c8bafc719f7885e500bbae99a1c9a94975cd7
+        runtime/python/source/dinov3_app.py:
+          sha256: f7ffee1751d567d27f79b15b4c0c79ff30104407c92d6210d06e2c7334c4d700
+      validation:
+        images: 1 (real image runtime record; no task dataset)
+        min_cosine_similarity: '0.998578015 (CLS); 0.999050403 (Patch)'
+        max_mae: '0.019687209 (CLS); 0.014640929 (Patch)'
+        max_abs_error: '0.076470017 (CLS); 0.182282507 (Patch)'
+        tensors_passed: 'not applicable; no task threshold'
+        result: RECORDED_NOT_TASK_ACCURACY
+        source: test_data/cpp and evaluator/README.md
+      compile:
+        command: bst_run -m=conversion/assets/onnx/dinov3_vits16_256_static_b1.onnx -r=conversion/output/a2000l/dinov3_vits16_256_static_b1 -it=f16 -salm=auto -tp -ss --no-color
+        compile: PASS
+        dagdump: PASS
+        happy: PASS
+        op_pack: PASS
+        sim: SKIP
+        compare: SKIP
+        onboard: SKIP
+output_tensors:
+  - name: cls_token
+    shape: [1, 384]
+    dtype: FP16
+  - name: patch_tokens
+    shape: [1, 256, 384]
+    dtype: FP16
+board_benchmark:
+  tool: /userdata/bsnn/app/bsnn-sampbench
+  frames: 100
+  batch: 1
+  parallel_frame: 4
+  warmup: 1
+  compare: 1
+  model_fps: 48.11
+  system_fps: 48.08
+notes:
+  - The deployment model is stored as a .tgz archive under model/a2000l and must be extracted before runtime use.
+  - C/Python runtime outputs for the recorded image are byte-identical for input_fp16.bin, cls_fp16.bin, patch_fp16.bin, patch_feature.jpg, and cls_feature.jpg.
+  - The token comparison is not a task-dataset accuracy evaluation.

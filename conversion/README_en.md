@@ -2,7 +2,7 @@
 
 # conversion — Model compilation
 
-> The safetensors checkpoint is exported through the DINOv3 timm implementation to a static ONNX model, then compiled to a BSTNNX FP16 package with the NX-7100-D032-L Docker toolchain.
+> The safetensors checkpoint is exported through the DINOv3 timm implementation to a static ONNX model, then compiled to a BSTNNX FP16 package with the NX-7100-D032-M Docker toolchain.
 
 ```text
 conversion/assets/pt/*.safetensors
@@ -15,8 +15,8 @@ conversion/assets/pt/*.safetensors
 | `assets/pt/vit_small_patch16_dinov3.lvd1689m.safetensors` | DINOv3 ViT-S/16 F32 checkpoint |
 | `assets/onnx/dinov3_vits16_256_static_b1.onnx` | Static `[1,3,256,256]` ONNX, opset 17 |
 | `source_export.py` / `source_export.sh` | Export and ONNX checker/onnxsim/ORT validation script copies |
-| `source_compile.sh` | NX-7100-D032-L `bst_run` compile script copy |
-| `model/a2000l/` | Organized NX-7100-D032-L `.tgz` deployment package and extraction entry |
+| `source_compile.sh` | NX-7100-D032-M `bst_run` compile script copy |
+| `model/a2000l/` | Organized NX-7100-D032-M `.tgz` deployment package and extraction entry |
 
 ## Usage
 

@@ -1,14 +1,14 @@
 简体中文 | [English](./README.md)
 
-# DINOv3 ViT-S/16 — NX-7100-D032-L
+# DINOv3 ViT-S/16 — NX-7100-D032-M
 
-Deployment documentation for the DINOv3 ViT-S/16 self-supervised visual feature backbone on BST NX-7100-D032-L, static batch 1, with C++ and Python board runtime implementations.
+Deployment documentation for the DINOv3 ViT-S/16 self-supervised visual feature backbone on BST NX-7100-D032-M, static batch 1, with C++ and Python board runtime implementations.
 
 - **Purpose**: produce CLS and patch visual feature tokens.
 - **Upstream**: Meta DINOv3 ViT-S/16, LVD-1689M pretrained weights.
 - **Model compiler**: `bst_ai_tools:2.2.0-a2000l`, FP16, `-salm=auto -tp -ss`.
 - **Application cross-compiler**: `hanhai-sdk-manager-25-a2000l`, SDK `/opt/bstos/a2000l-noble-arm64-sdk/environment-setup-sdk`.
-- **Board runtime**: NX-7100-D032-L user-board log, runtime v1.5.7; C++ and Python call `libbsnnrt.so` directly.
+- **Board runtime**: NX-7100-D032-M user-board log, runtime v1.5.7; C++ and Python call `libbsnnrt.so` directly.
 
 ## 1. Model & parameters
 
@@ -23,7 +23,7 @@ Deployment documentation for the DINOv3 ViT-S/16 self-supervised visual feature 
 
 ## 2. Supported model & on-board FPS
 
-> NX-7100-D032-L, batch 1, 100 frames, warmup 1, parallel frame 4, `compare=1`, save output 0, runtime v1.5.7.
+> NX-7100-D032-M, batch 1, 100 frames, warmup 1, parallel frame 4, `compare=1`, save output 0, runtime v1.5.7.
 
 | Model | Input | Precision | FPS |
 |---|---|---:|---:|

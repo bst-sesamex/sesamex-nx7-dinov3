@@ -6,7 +6,7 @@
 
 ```text
 libbsnnrt: v1.5.7 (2026-12-1) — BSNN runtime 0.13 API
-chip:       BST NX-7100-D032-L, aarch64
+chip:       BST NX-7100-D032-M, aarch64
 OS:         Ubuntu 24.04 aarch64
 OpenCV:     4.6.x
 benchmark:  /userdata/bsnn/app/bsnn-sampbench
@@ -30,7 +30,7 @@ docker image: hanhai-sdk-manager:25-a2000l
 container:    hanhai-sdk-manager-25-a2000l
 SDK:          /opt/bstos/a2000l-noble-arm64-sdk/environment-setup-sdk
 C/C++ target: ARM AArch64
-OpenCV:       4.6.x development headers and NX-7100-D032-L sysroot libraries
+OpenCV:       4.6.x development headers and NX-7100-D032-M sysroot libraries
 ```
 
 ## Export environment

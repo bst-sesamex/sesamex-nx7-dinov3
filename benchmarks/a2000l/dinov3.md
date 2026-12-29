@@ -1,11 +1,11 @@
 简体中文 | [English](./dinov3_en.md)
 
-# DINOv3 ViT-S/16 — NX-7100-D032-L benchmark
+# DINOv3 ViT-S/16 — NX-7100-D032-M benchmark
 
 | 项目 | 结果 |
 |---|---|
 | task | 自监督视觉特征 backbone；无下游任务 head |
-| chip | NX-7100-D032-L（用户板日志标注） |
+| chip | NX-7100-D032-M（用户板日志标注） |
 | precision | FP16 |
 | input | `[1,3,256,256]`；官方 benchmark 使用模型包 golden 输入 |
 | metric | model FPS / SYSTEM FPS；另有两路输出 bit-exact golden 检查 |

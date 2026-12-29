@@ -5,7 +5,7 @@
 | Script/entry | Purpose |
 |---|---|
 | `conversion/source_export.sh` | Export ONNX and run checker/onnxsim/ONNX Runtime CPU checks |
-| `conversion/source_compile.sh` | Compile the NX-7100-D032-L FP16 package with `bst_run` |
+| `conversion/source_compile.sh` | Compile the NX-7100-D032-M FP16 package with `bst_run` |
 | `runtime/cpp/source/build.sh` | Build the C++ runtime App |
 | `app/package.sh` | Create the board App bundle |
 | `evaluator/source/compare_cpu_board.py` | Compare CPU FP32, ONNX CPU and board tokens |

@@ -1,14 +1,14 @@
 [English](./README_en.md) | 简体中文
 
-# DINOv3 ViT-S/16 — NX-7100-D032-L
+# DINOv3 ViT-S/16 — NX-7100-D032-M
 
-DINOv3 ViT-S/16 自监督视觉特征 backbone 在 BST **NX-7100-D032-L** 上的部署文档 —— 静态 batch=1 FP16 编译包，提供 C++ 与 Python 板端 runtime demo，并输出 CLS/Patch 特征 token 与 JPG 特征图。
+DINOv3 ViT-S/16 自监督视觉特征 backbone 在 BST **NX-7100-D032-M** 上的部署文档 —— 静态 batch=1 FP16 编译包，提供 C++ 与 Python 板端 runtime demo，并输出 CLS/Patch 特征 token 与 JPG 特征图。
 
 - **用途**：输出整图 CLS token 与 16×16 patch token，面向图像检索、相似度分析及下游视觉任务特征提取。
 - **上游**：Meta DINOv3 ViT-S/16，LVD-1689M 预训练权重；导出使用与本地权重键名匹配的 timm 快照。
 - **模型编译工具链**：`bst_ai_tools:2.2.0-a2000l`，FP16，`-salm=auto -tp -ss`。
 - **应用交叉编译工具链**：`hanhai-sdk-manager-25-a2000l`，SDK `/opt/bstos/a2000l-noble-arm64-sdk/environment-setup-sdk`，使用环境脚本提供的 `$CC/$CXX` 交叉编译 AArch64 C++ App。
-- **板端 runtime**：NX-7100-D032-L 用户板日志 runtime v1.5.7；C++ 与 Python 均直接调用 `libbsnnrt.so`。
+- **板端 runtime**：NX-7100-D032-M 用户板日志 runtime v1.5.7；C++ 与 Python 均直接调用 `libbsnnrt.so`。
 
 ## 1. 模型与参数
 
@@ -20,14 +20,14 @@ DINOv3 ViT-S/16 自监督视觉特征 backbone 在 BST **NX-7100-D032-L** 上的
 | Patch 网格 | `16×16=256` 个 patch；CLS 和 4 个 register token 不包含在 patch 输出中 |
 | 后处理 | 保存 FP16 token；生成 patch cosine 特征图和 CLS 通道特征图 |
 | 类别数 | 不适用；该 backbone 不包含分类 head |
-| 精度 | ONNX FP32；NX-7100-D032-L runtime FP16 |
+| 精度 | ONNX FP32；NX-7100-D032-M runtime FP16 |
 | batch / opset | 静态 batch=1；ONNX opset 17，IR version 8 |
 
 > `patch_feature.jpg` 是各 patch 与中心 patch 的 cosine 相似度图，不是目标检测或语义分割结果；`cls_feature.jpg` 是 384 个 CLS 通道的网格可视化，没有图像空间含义。
 
 ## 2. 支持的模型与板端 FPS
 
-> 测试条件：NX-7100-D032-L，batch 1。官方 benchmark 日志配置为 100 帧、warmup=1、parallel frame=4、`compare=1`。
+> 测试条件：NX-7100-D032-M，batch 1。官方 benchmark 日志配置为 100 帧、warmup=1、parallel frame=4、`compare=1`。
 
 | 模型 | 输入 | 精度 | 板端 FPS |
 |---|---|---:|---:|
@@ -42,8 +42,8 @@ DINOv3 ViT-S/16 自监督视觉特征 backbone 在 BST **NX-7100-D032-L** 上的
 ├── use.md / use_en.md                         快速使用说明
 ├── runtime_envs.md / runtime_envs_en.md      工具链/SDK/runtime 版本
 ├── manifest.yaml                             原始资产和 SHA256 索引
-├── conversion/                              导出、ONNX 检查、NX-7100-D032-L 编译说明
-├── model/a2000l/                            NX-7100-D032-L 部署包和 model_info 合同
+├── conversion/                              导出、ONNX 检查、NX-7100-D032-M 编译说明
+├── model/a2000l/                            NX-7100-D032-M 部署包和 model_info 合同
 ├── runtime/                                 C++/Python 板端 runtime 说明
 ├── evaluator/                               CPU FP32 / ONNX CPU / 板端对比
 ├── benchmarks/a2000l/                       官方 benchmark 记录
@@ -70,7 +70,7 @@ DINOv3 ViT-S/16 自监督视觉特征 backbone 在 BST **NX-7100-D032-L** 上的
 
 ## 5. 模型编译
 
-> 流程：ONNX 编译为 BSTNNX FP16；在 x86 主机上通过 NX-7100-D032-L Docker 工具链执行。
+> 流程：ONNX 编译为 BSTNNX FP16；在 x86 主机上通过 NX-7100-D032-M Docker 工具链执行。
 
 编译输入和部署包路径：
 
@@ -94,7 +94,7 @@ bst_run \
 
 ## 6. 板端测试
 
-> 测试环境：NX-7100-D032-L，Ubuntu 24.04 aarch64；板端需提供 `libbsnnrt.so.1`、OpenCV 4.x，以及 Python 3、NumPy、OpenCV `cv2`（Python 入口）。
+> 测试环境：NX-7100-D032-M，Ubuntu 24.04 aarch64；板端需提供 `libbsnnrt.so.1`、OpenCV 4.x，以及 Python 3、NumPy、OpenCV `cv2`（Python 入口）。
 
 ### 6.1 C++ demo
 

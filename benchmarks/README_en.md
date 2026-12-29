@@ -2,7 +2,7 @@
 
 # benchmarks — Board FPS
 
-> Official `bsnn-sampbench` board FPS record for DINOv3 ViT-S/16 on NX-7100-D032-L.
+> Official `bsnn-sampbench` board FPS record for DINOv3 ViT-S/16 on NX-7100-D032-M.
 
 ## Results
 

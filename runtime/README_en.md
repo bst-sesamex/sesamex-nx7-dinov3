@@ -2,7 +2,7 @@
 
 # runtime
 
-> Target: BST NX-7100-D032-L. C++ and Python call the same model package and produce CLS/Patch tokens, input copies, feature JPGs, and timing JSON.
+> Target: BST NX-7100-D032-M. C++ and Python call the same model package and produce CLS/Patch tokens, input copies, feature JPGs, and timing JSON.
 
 | Directory | Description |
 |---|---|

@@ -1,6 +1,6 @@
 schema: 1
 name: dinov3_vits16_256_static_b1
-chip: NX-7100-D032-L
+chip: NX-7100-D032-M
 bstnnx: bst_ai_tools 2.2.0-a2000l (BSTNNX FP16)
 bsnnrt: board libbsnnrt v1.5.7
 precision: f16

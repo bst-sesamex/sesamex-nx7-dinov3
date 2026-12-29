@@ -5,7 +5,7 @@
 | 脚本/入口 | 用途 |
 |---|---|
 | `conversion/source_export.sh` | 导出 ONNX，并运行 checker/onnxsim/ONNX Runtime CPU 检查 |
-| `conversion/source_compile.sh` | 使用 `bst_run` 编译 NX-7100-D032-L FP16 模型包 |
+| `conversion/source_compile.sh` | 使用 `bst_run` 编译 NX-7100-D032-M FP16 模型包 |
 | `runtime/cpp/source/build.sh` | 构建 C++ runtime App |
 | `app/package.sh` | 生成板端 App bundle |
 | `evaluator/source/compare_cpu_board.py` | CPU FP32 / ONNX CPU / 板端 token 数值对比 |

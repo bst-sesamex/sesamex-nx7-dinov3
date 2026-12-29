@@ -2,7 +2,7 @@
 
 # conversion — 模型编译
 
-> safetensors 权重通过 timm 实现导出为静态 ONNX，再经 NX-7100-D032-L Docker 工具链编译为 BSTNNX FP16 模型包。
+> safetensors 权重通过 timm 实现导出为静态 ONNX，再经 NX-7100-D032-M Docker 工具链编译为 BSTNNX FP16 模型包。
 
 ```text
 conversion/assets/pt/*.safetensors
@@ -15,8 +15,8 @@ conversion/assets/pt/*.safetensors
 | `assets/pt/vit_small_patch16_dinov3.lvd1689m.safetensors` | DINOv3 ViT-S/16 原始权重，F32 |
 | `assets/onnx/dinov3_vits16_256_static_b1.onnx` | 静态 `[1,3,256,256]` ONNX，opset 17 |
 | `source_export.py` / `source_export.sh` | ONNX 导出和 CPU checker/onnxsim/ORT 验证脚本副本 |
-| `source_compile.sh` | NX-7100-D032-L `bst_run` 编译脚本副本 |
-| `model/a2000l/` | 已整理的 NX-7100-D032-L `.tgz` 部署包和解压入口 |
+| `source_compile.sh` | NX-7100-D032-M `bst_run` 编译脚本副本 |
+| `model/a2000l/` | 已整理的 NX-7100-D032-M `.tgz` 部署包和解压入口 |
 
 ## 使用方法
 

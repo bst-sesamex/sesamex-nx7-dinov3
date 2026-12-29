@@ -2,7 +2,7 @@
 
 # benchmarks — 板端 FPS 实测
 
-> DINOv3 ViT-S/16 在 NX-7100-D032-L 上的官方 `bsnn-sampbench` 板端 FPS 实测。
+> DINOv3 ViT-S/16 在 NX-7100-D032-M 上的官方 `bsnn-sampbench` 板端 FPS 实测。
 
 ## 实测 FPS
 

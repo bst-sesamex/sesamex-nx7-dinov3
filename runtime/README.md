@@ -2,7 +2,7 @@
 
 # runtime
 
-> 目标芯片为 NX-7100-D032-L；C++ 与 Python 入口调用同一模型包，输出 CLS/Patch token、输入副本、特征 JPG 和 timing JSON。
+> 目标芯片为 NX-7100-D032-M；C++ 与 Python 入口调用同一模型包，输出 CLS/Patch token、输入副本、特征 JPG 和 timing JSON。
 
 | 目录 | 说明 |
 |---|---|
